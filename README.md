@@ -90,3 +90,4 @@ This template is available under the MIT License. Use it freely for your project
 ---
 
 **Happy LaTeX writing!** 📝✨
+Hehe
