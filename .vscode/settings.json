@@ -1,0 +1,107 @@
+{
+    "workbench.editorAssociations": {
+        "*.copilotmd": "vscode.markdown.preview.editor",
+        "*.pdf": "latex-workshop-pdf-hook"
+    },
+    "explorer.confirmDelete": false,
+    "git.autofetch": true,
+    "explorer.confirmDragAndDrop": false,
+    "git.enableSmartCommit": true,
+    "git.confirmSync": false,
+    "terminal.integrated.inheritEnv": false,
+    "githubPullRequests.pullBranch": "never",
+    "explorer.confirmPasteNative": false,
+    "latex-workshop.view.pdf.ref.viewer": "tabOrBrowser",
+    "latex-workshop.latex.outDir": "../out", // Points to the 'out' folder one level up
+    "latex-workshop.latex.tools": [
+        {
+            "name": "pdflatex",
+            "command": "pdflatex",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-output-directory=../out", // Ensures output goes to '../out'
+                "%DOC%"
+            ]
+        },
+        {
+            "name": "latexmk",
+            "command": "latexmk",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-pdf",
+                "-output-directory=../out", // Ensures output goes to '../out'
+                "%DOC%"
+            ]
+        },
+        {
+            "name": "bibtex",
+            "command": "bibtex",
+            "args": [
+                "%DOCFILE%"
+            ]
+        }
+    ],
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "latexmk",
+            "tools": ["latexmk"]
+        }
+    ],
+    "latex-workshop.latex.build.forceRecipeUsage": true,
+    "latex-workshop.latex.clean.fileTypes": [
+        "*.aux",
+        "*.bbl",
+        "*.blg",
+        "*.fls",
+        "*.log",
+        "*.fdb_latexmk",
+        "*.synctex.gz",
+        "*.toc"
+    ],
+    "latex-workshop.latex.clean.subfolder.enabled": true, // Cleans auxiliary files in subfolders
+    "security.workspace.trust.untrustedFiles": "open",
+    "cSpell.language": "en,de-DE",
+    "github.copilot.enable": {
+        "*": false
+    },
+    "cSpell.words": [
+        "Clusterladung",
+        "Clusterladungen",
+        "Detektoraufbau",
+        "Driftkammer",
+        "Driftspannung",
+        "Fermionen",
+        "GEMX",
+        "GEMY",
+        "Hadronische",
+        "Hüllenenelektron",
+        "Kalorimeter",
+        "Kapton",
+        "Lorentzfaktor",
+        "Massenabsorptionskoeffizient",
+        "Materieschicht",
+        "Myon",
+        "Myonen",
+        "Neutrinogeneration",
+        "Neutrinogenerationen",
+        "Oberflächenscan",
+        "Oberflächenscans",
+        "Observablen",
+        "Partialbreite",
+        "Partialbreiten",
+        "Peakverhältnis",
+        "Photonenergien",
+        "Plateaubereich",
+        "Primärelektronen",
+        "separate",
+        "Spektra",
+        "Thrustachse",
+        "Thrustachsen",
+        "Triggersignal"
+    ],
+    "editor.wordWrap": "on"
+}
