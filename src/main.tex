@@ -1,15 +1,28 @@
-\documentclass[a4paper,11pt,twoside,openright]{report}
+\documentclass[a4paper,11pt,openright]{report}
 \usepackage[a4paper, bindingoffset=0.5cm, hmargin={2.5cm, 2.5cm},vmargin={2.5cm, 2.5cm}]{geometry}
 
 \usepackage[ngerman]{babel}
 
-\usepackage{style} % Eigene Style-Datei für Layout und Formatierung
+\usepackage{physics_style} % Eigene Style-Datei für Layout und Formatierung
 % Title Page
 %\AtBeginDocument{\RenewCommandCopy\qty\SI}
 
+\hypersetup{
+  hidelinks=true  % remove colored boxes/underlines and color
+}
+
 \begin{document}
 
+\tableofcontents
 
-hello
+
+\chapter{1}
+
+\section{1}
+
+\begin{equation}\label{eq:one}
+    i \hbar \partial_t \ket{\phi} = \hat{H} \ket{\phi}
+\end{equation}
+\cref{eq:one}
 
 \end{document}
