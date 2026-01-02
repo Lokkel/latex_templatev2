@@ -40,6 +40,12 @@
         Your University}
 \date{\today}
 
+\setlength{\headheight}{14pt}
+
+\hypersetup{
+  hidelinks=true  % remove colored boxes/underlines and color
+}
+
 %===============================================================================
 % BEGIN DOCUMENT
 %===============================================================================
@@ -59,6 +65,14 @@ This document serves as both a template and a comprehensive guide for physics st
 The template is organized with a clear file structure: the main document includes section files from the \texttt{sections/} directory, figures are stored in \texttt{figures/}, code examples in \texttt{code/}, and bibliography in \texttt{refs.bib}. All styling is contained in the \texttt{physics\_style.sty} package for easy customization.
 
 This template includes packages specifically useful for physics: \texttt{amsmath} for equations, \texttt{physics} for physics notation, \texttt{siunitx} for units, \texttt{tikz} and \texttt{pgfplots} for figures, \texttt{braket} for quantum mechanics, and many more.
+
+
+\begin{equation}\label{eq:hello}
+    \bra{\psi} = \dv{x}{t}
+\end{equation}
+
+Look at \cref{eq:hello} \cite{betheZurTheorieDurchgangs1930}
+
 \end{abstract}
 
 %===============================================================================

@@ -95,7 +95,9 @@
 % ============================================================================
 \usepackage[numbers,square,sort&compress]{natbib} % Bibliography
 \usepackage[hyphens]{url}                          % URL line breaking
-\usepackage[hidelinks]{hyperref}                   % Hyperlinks
+\usepackage[hidelinks]{hyperref}        
+
+% Hyperlinks
 \usepackage{cleveref}                             % Intelligent cross-refs
 
 % Hyperlink setup
@@ -156,13 +158,15 @@
 % \newcommand{\ket}[1]{\left|#1\right\rangle}      % Ket
 % \newcommand{\bra}[1]{\left\langle#1\right|}      % Bra
 % \newcommand{\braket}[2]{\left\langle#1|#2\right\rangle} % Bracket
-\newcommand{\ketbra}[2]{\left|#1\right\rangle\left\langle#2\right|} % Ket-bra (not in braket package)
+%\providecommand{\ket}[1]{\left|#1\right\rangle}
+%\providecommand{\bra}[1]{\left\langle#1\right|}
+%\providecommand{\ketbra}[2]{\left|#1\right\rangle\!\left\langle#2\right|}
 
 % Operators
 \newcommand*\Laplace{\mathop{}\!\mathbin\bigtriangleup}  % Laplace operator
 \newcommand*\Quabla{\mathop{}\!\mathbin\Box}             % d'Alembert operator
-\DeclareMathOperator{\Tr}{Tr}                             % Trace
-\DeclareMathOperator{\tr}{tr}                             % Trace (lowercase)
+%\DeclareMathOperator{\Tr}{Tr}                             % Trace
+%\DeclareMathOperator{\tr}{tr}                             % Trace (lowercase)
 
 % Derivatives (extended from physics package)
 \newcommand{\pderiv}[2]{\frac{\partial #1}{\partial #2}} % Partial derivative
@@ -170,8 +174,8 @@
 
 % Common physics notation
 \newcommand{\avg}[1]{\left\langle #1 \right\rangle}     % Average/expectation
-\newcommand{\abs}[1]{\left|#1\right|}                   % Absolute value
-\newcommand{\norm}[1]{\left\|#1\right\|}                % Norm
+%\newcommand{\abs}[1]{\left|#1\right|}                   % Absolute value
+%\newcommand{\norm}[1]{\left\|#1\right\|}                % Norm
 
 % ============================================================================
 % THEOREM ENVIRONMENTS

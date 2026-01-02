@@ -108,11 +108,9 @@ Multiple related figures using \texttt{subcaption}:
     \hfill
     \begin{subfigure}{0.45\textwidth}
         \centering
-        \begin{tikzpicture}[scale=0.8]
-            \draw[->] (0,0) -- (3,0) node[right] {$x$};
-            \draw[->] (0,-1.5) -- (0,1.5) node[above] {$\psi(x)$};
-            \draw[blue, thick, domain=0:2.5, samples=100] 
-                plot (\x, {1.2*sin(2*180*\x/2.5 r)});
+        \begin{tikzpicture}
+            % plot x in [0,2.5], use samples to avoid extreme intermediate values
+            \draw plot[domain=0:2.5, samples=200] (\x,{1.2*sin(2*pi*\x/2.5)});
         \end{tikzpicture}
         \caption{$n=2$ first excited state}
         \label{fig:wavefunction-2}
