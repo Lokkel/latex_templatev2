@@ -1,0 +1,63 @@
+\section{Advanced Features}
+\label{sec:advanced}
+
+\subsection{Cross-References}
+The \texttt{cleveref} package provides intelligent cross-references:
+\begin{itemize}
+    \item Equations: \cref{eq:schrodinger}
+    \item Sections: \cref{sec:mathematics}
+    \item Figures: \cref{fig:potential-well}
+    \item Tables: \cref{tab:constants}
+    \item Code listings: \cref{lst:simpson}
+\end{itemize}
+
+Use \verb|\cref{}| for lowercase references and \verb|\Cref{}| for capitalized ones (at sentence start).
+
+\subsection{Hyperlinks}
+The \texttt{hyperref} package enables clickable links:
+\begin{itemize}
+    \item Internal links: Click on any reference to jump to it
+    \item External URLs: Visit \url{https://www.cern.ch}
+    \item Email links: \href{mailto:student@university.edu}{student@university.edu}
+    \item Custom links: \href{https://arxiv.org}{arXiv preprint server}
+\end{itemize}
+
+\subsection{Colors}
+Use the \texttt{xcolor} package for colored text:
+\begin{itemize}
+    \item \textcolor{red}{Red text}
+    \item \textcolor{blue}{Blue text}
+    \item \textcolor{green!60!black}{Custom green}
+\end{itemize}
+
+\subsection{Multi-line Comments}
+Use the \texttt{comment} environment for long comments:
+\begin{comment}
+This is a multi-line comment that won't appear in the output.
+Useful for temporarily removing sections or leaving notes.
+\end{comment}
+
+\subsection{Custom Page Layout}
+The template uses \texttt{fancyhdr} for custom headers and footers. Modify these in the style file to customize your document appearance.
+
+\subsection{Feynman Diagrams}
+For particle physics, the \texttt{feynmp} package (included in this template) can create Feynman diagrams. 
+
+\textbf{Note:} \texttt{feynmp} requires additional compilation steps:
+\begin{enumerate}
+    \item Run \texttt{pdflatex} on your document
+    \item Run \texttt{mpost} on generated \texttt{.mp} files
+    \item Run \texttt{pdflatex} again
+\end{enumerate}
+
+Alternatively, use \texttt{tikz-feynman} package which doesn't require metapost but needs LuaLaTeX for automatic diagram layout.
+
+\subsection{Tips for Large Documents}
+For thesis or long reports:
+\begin{itemize}
+    \item Split content into multiple files (as done with sections)
+    \item Use \verb|\include{}| or \verb|\input{}| to combine files
+    \item Organize figures in subdirectories
+    \item Keep each chapter in a separate file
+    \item Use version control (Git) to track changes
+\end{itemize}

@@ -1,0 +1,48 @@
+\section{Tables}
+\label{sec:tables}
+
+\subsection{Basic Tables}
+The \texttt{booktabs} package provides professional-looking tables:
+
+\begin{table}[h]
+\centering
+\caption{Fundamental constants in particle physics}
+\label{tab:constants}
+\begin{tabular}{lll}
+\toprule
+Constant & Symbol & Value \\
+\midrule
+Speed of light & $c$ & \SI{2.998e8}{\meter\per\second} \\
+Planck constant & $h$ & \SI{6.626e-34}{\joule\second} \\
+Elementary charge & $e$ & \SI{1.602e-19}{\coulomb} \\
+Electron mass & $m_e$ & \SI{9.109e-31}{\kilogram} \\
+Proton mass & $m_p$ & \SI{1.673e-27}{\kilogram} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Complex Tables}
+Tables with multirow and multicolumn cells:
+
+\begin{table}[h]
+\centering
+\caption{Standard Model fermions}
+\label{tab:fermions}
+\begin{tabular}{cccc}
+\toprule
+\multirow{2}{*}{Generation} & \multicolumn{2}{c}{Leptons} & \multirow{2}{*}{Quarks} \\
+\cmidrule{2-3}
+& Charged & Neutral & \\
+\midrule
+1 & $e^-$ & $\nu_e$ & $u, d$ \\
+2 & $\mu^-$ & $\nu_\mu$ & $c, s$ \\
+3 & $\tau^-$ & $\nu_\tau$ & $t, b$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Long Tables}
+For tables spanning multiple pages, use the \texttt{longtable} package (include it if needed).
+
+\subsection{Referencing Tables}
+Reference tables using cleveref: \Cref{tab:constants} lists fundamental constants, while \cref{tab:fermions} shows the fermion structure.

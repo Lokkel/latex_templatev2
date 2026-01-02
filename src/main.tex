@@ -1,15 +1,136 @@
+%===============================================================================
+% LaTeX Template for Physics Students
+%===============================================================================
+% This template is designed for master's physics students writing academic
+% documents, reports, and theses in VS Code.
+%
+% Key features:
+% - Comprehensive physics packages (amsmath, physics, siunitx, etc.)
+% - Professional figure creation (tikz, pgfplots, circuitikz)
+% - Code listings with syntax highlighting
+% - Organized file structure with sections
+% - Custom mathematical commands
+% - Bibliography management
+%===============================================================================
+
 \documentclass[a4paper,11pt,twoside,openright]{report}
-\usepackage[a4paper, bindingoffset=0.5cm, hmargin={2.5cm, 2.5cm},vmargin={2.5cm, 2.5cm}]{geometry}
 
-\usepackage[ngerman]{babel}
+% Page geometry
+\usepackage[
+    a4paper,
+    bindingoffset=0.5cm,
+    hmargin={2.5cm, 2.5cm},
+    vmargin={2.5cm, 2.5cm}
+]{geometry}
 
-\usepackage{style} % Eigene Style-Datei für Layout und Formatierung
-% Title Page
-%\AtBeginDocument{\RenewCommandCopy\qty\SI}
+% Main style package (contains all necessary packages and commands)
+\usepackage{physics_style}
 
+% Language - English by default, German available
+% To switch to German, change to: \selectlanguage{ngerman}
+\selectlanguage{english}
+
+%===============================================================================
+% DOCUMENT METADATA
+%===============================================================================
+\title{LaTeX Template for Physics Students\\
+       \large A Comprehensive Guide and Example Document}
+\author{Your Name\\
+        Department of Physics\\
+        Your University}
+\date{\today}
+
+%===============================================================================
+% BEGIN DOCUMENT
+%===============================================================================
 \begin{document}
 
+%===============================================================================
+% TITLE PAGE
+%===============================================================================
+\maketitle
 
-hello
+%===============================================================================
+% ABSTRACT
+%===============================================================================
+\begin{abstract}
+This document serves as both a template and a comprehensive guide for physics students writing \LaTeX{} documents in VS Code. It demonstrates the usage of various packages and features included in this template, including mathematical typesetting, SI units, figures, plots, code listings, and more.
 
+The template is organized with a clear file structure: the main document includes section files from the \texttt{sections/} directory, figures are stored in \texttt{figures/}, code examples in \texttt{code/}, and bibliography in \texttt{refs.bib}. All styling is contained in the \texttt{physics\_style.sty} package for easy customization.
+
+This template includes packages specifically useful for physics: \texttt{amsmath} for equations, \texttt{physics} for physics notation, \texttt{siunitx} for units, \texttt{tikz} and \texttt{pgfplots} for figures, \texttt{braket} for quantum mechanics, and many more.
+\end{abstract}
+
+%===============================================================================
+% TABLE OF CONTENTS
+%===============================================================================
+\tableofcontents
+\clearpage
+
+%===============================================================================
+% MAIN CONTENT
+%===============================================================================
+% Each section is in a separate file for better organization
+% This makes it easier to manage large documents
+
+\input{sections/01_introduction}
+\input{sections/02_mathematics}
+\input{sections/03_units}
+\input{sections/04_figures}
+\input{sections/05_code}
+\input{sections/06_tables}
+\input{sections/07_bibliography}
+\input{sections/08_advanced}
+
+%===============================================================================
+% APPENDICES (Optional)
+%===============================================================================
+\appendix
+\chapter{Additional Resources}
+\section{Useful LaTeX Packages for Physics}
+\begin{itemize}
+    \item \texttt{amsmath, amssymb, amsthm} -- Essential math packages
+    \item \texttt{physics} -- Physics notation shortcuts
+    \item \texttt{siunitx} -- SI units and quantities
+    \item \texttt{tikz, pgfplots} -- Create figures and plots
+    \item \texttt{circuitikz} -- Electronic circuit diagrams
+    \item \texttt{feynmp} -- Feynman diagrams (requires metapost)
+    \item \texttt{braket} -- Dirac notation
+    \item \texttt{tensor} -- Tensor notation
+    \item \texttt{listings} -- Code listings
+    \item \texttt{algorithm2e} -- Algorithm pseudocode
+\end{itemize}
+
+\section{Compilation Instructions}
+\subsection{Using LaTeX Workshop in VS Code}
+The template includes VS Code settings for the LaTeX Workshop extension:
+\begin{enumerate}
+    \item Install the LaTeX Workshop extension
+    \item Open \texttt{main.tex}
+    \item Press \texttt{Ctrl+Alt+B} (or \texttt{Cmd+Option+B} on Mac) to build
+    \item The PDF will be generated in the \texttt{../out} directory
+\end{enumerate}
+
+\subsection{Command Line Compilation}
+From the \texttt{src/} directory:
+\begin{verbatim}
+# Using pdflatex
+pdflatex -output-directory=../out main.tex
+bibtex ../out/main
+pdflatex -output-directory=../out main.tex
+pdflatex -output-directory=../out main.tex
+
+# Using latexmk (recommended)
+latexmk -pdf -output-directory=../out main.tex
+\end{verbatim}
+
+%===============================================================================
+% BIBLIOGRAPHY
+%===============================================================================
+\bibliographystyle{unsrtnat}  % or use: plainnat, abbrvnat, etc.
+\bibliography{refs}
+
+%===============================================================================
+% END DOCUMENT
+%===============================================================================
 \end{document}

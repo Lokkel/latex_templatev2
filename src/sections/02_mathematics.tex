@@ -1,0 +1,90 @@
+\section{Mathematical Typesetting}
+\label{sec:mathematics}
+
+\subsection{Basic Equations}
+The template includes all standard \texttt{amsmath} environments. Here's the Schrödinger equation:
+\begin{equation}
+    \I\hbar\frac{\partial}{\partial t}\ket{\psi(t)} = \hat{H}\ket{\psi(t)}
+    \label{eq:schrodinger}
+\end{equation}
+
+The time-independent version for stationary states:
+\begin{equation}
+    \hat{H}\ket{\psi} = E\ket{\psi}
+\end{equation}
+
+\subsection{Custom Commands}
+The template provides custom commands for common mathematical objects:
+
+\textbf{Number sets:} $\N$ (naturals), $\Z$ (integers), $\Q$ (rationals), $\R$ (reals), $\C$ (complex)
+
+\textbf{Constants:} $\E^{\I\pi} = -1$ uses roman font for constants
+
+\textbf{Vectors:} Use $\bs{v}$ for bold vectors: $\bs{F} = m\bs{a}$
+
+\subsection{Physics Package Examples}
+The \texttt{physics} package provides convenient notation:
+
+\textbf{Derivatives:}
+\begin{equation}
+    \dv{x}{t}, \quad \pdv{f}{x}, \quad \dv[2]{x}{t}, \quad \pdv[2]{f}{x}{y}
+\end{equation}
+
+\textbf{Vectors:}
+\begin{equation}
+    \vb{E} = -\grad \phi - \pdv{\vb{A}}{t}, \quad \div{\vb{E}} = \frac{\rho}{\epsilon_0}
+\end{equation}
+
+\textbf{Brackets:}
+\begin{equation}
+    \abs{x}, \quad \norm{\psi}, \quad \avg{x} = \int x P(x)\,\D x
+\end{equation}
+
+\subsection{Quantum Mechanics}
+Dirac notation using the \texttt{braket} package and custom commands:
+\begin{equation}
+    \bra{\psi}\hat{A}\ket{\phi} = \sum_n a_n \braket{\psi}{n}\braket{n}{\phi}
+\end{equation}
+
+Commutator relations:
+\begin{equation}
+    \comm{\hat{x}}{\hat{p}} = \I\hbar, \quad \comm{\hat{L}_i}{\hat{L}_j} = \I\hbar\epsilon_{ijk}\hat{L}_k
+\end{equation}
+
+\subsection{Operators}
+Laplace operator: $\Laplace f = \sum_i \frac{\partial^2 f}{\partial x_i^2}$
+
+D'Alembert operator: $\Quabla = \frac{1}{c^2}\frac{\partial^2}{\partial t^2} - \Laplace$
+
+Trace: $\Tr(\rho) = 1$ for a density matrix
+
+\subsection{Matrix Notation}
+The Minkowski metric in special relativity:
+\begin{equation}
+    \eta_{\mu\nu} = \diag(-1,+1,+1,+1)
+\end{equation}
+
+\subsection{Multi-line Equations}
+Maxwell's equations in vacuum:
+\begin{align}
+    \div{\vb{E}} &= \frac{\rho}{\epsilon_0} \\
+    \div{\vb{B}} &= 0 \\
+    \curl{\vb{E}} &= -\pdv{\vb{B}}{t} \\
+    \curl{\vb{B}} &= \mu_0\vb{j} + \mu_0\epsilon_0\pdv{\vb{E}}{t}
+\end{align}
+
+\subsection{Theorem Environments}
+\begin{theorem}[Noether's Theorem]
+    Every differentiable symmetry of the action of a physical system has a corresponding conservation law.
+\end{theorem}
+
+\begin{definition}
+    A \emph{Hilbert space} $\mathcal{H}$ is a complete inner product space.
+\end{definition}
+
+\begin{example}
+    The space $L^2(\R)$ of square-integrable functions is a Hilbert space with inner product:
+    \begin{equation}
+        \braket{f}{g} = \int_{-\infty}^{\infty} f^*(x)g(x)\,\D x
+    \end{equation}
+\end{example}

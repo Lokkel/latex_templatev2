@@ -1,0 +1,208 @@
+% ============================================================================
+% Physics Style Package for Master's Physics Students
+% ============================================================================
+% This style file contains essential packages and custom commands for 
+% physics documents, including mathematical typesetting, figures, units,
+% and more.
+% ============================================================================
+
+\ProvidesPackage{physics_style}
+
+% ============================================================================
+% MATHEMATICAL PACKAGES
+% ============================================================================
+\usepackage{amsmath}        % Enhanced math environments
+\usepackage{amssymb}        % Additional math symbols
+\usepackage{amsthm}         % Theorem environments
+\usepackage{amsfonts}       % Additional math fonts
+\usepackage{mathtools}      % Extensions to amsmath
+\usepackage{physics}        % Physics notation (derivatives, brackets, etc.)
+\usepackage{braket}         % Dirac bra-ket notation
+
+% ============================================================================
+% UNITS AND QUANTITIES
+% ============================================================================
+\usepackage{siunitx}        % SI units with correct spacing
+\sisetup{
+    separate-uncertainty=true,
+    multi-part-units=single,
+    per-mode=symbol
+}
+
+% ============================================================================
+% FIGURES, GRAPHICS AND TABLES
+% ============================================================================
+\usepackage{graphicx}       % Include graphics
+\usepackage{float}          % Better float placement with [H]
+\usepackage{caption}        % Customize captions
+\usepackage{subcaption}     % Subfigures and subcaptions
+\usepackage{tikz}           % Create diagrams
+\usepackage{pgfplots}       % Professional plots
+\pgfplotsset{compat=1.18}
+\usepackage{circuitikz}     % Circuit diagrams
+\usepackage{feynmp}         % Feynman diagrams (requires metapost)
+\usepackage{tabularx}       % Tables with variable column width
+\usepackage{booktabs}       % Professional table formatting
+\usepackage{multirow}       % Multirow table cells
+\usepackage{array}          % Extended array and tabular
+
+% Set graphics path
+\graphicspath{{figures/}}
+
+% ============================================================================
+% CODE LISTINGS
+% ============================================================================
+\usepackage{listings}       % Source code listings
+\usepackage{xcolor}         % Extended colors
+
+% Define colors for code
+\definecolor{codebackground}{rgb}{0.15, 0.15, 0.15}
+\definecolor{codeforeground}{rgb}{0.9, 0.9, 0.9}
+\definecolor{keywordcolor}{rgb}{0.98, 0.47, 0.24}
+\definecolor{stringcolor}{rgb}{0.68, 0.91, 0.65}
+\definecolor{commentcolor}{rgb}{0.5, 0.5, 0.5}
+\definecolor{identifiercolor}{rgb}{0.65, 0.85, 1.0}
+
+% Code listing style
+\lstdefinestyle{physicscodestyle}{
+    backgroundcolor=\color{codebackground},
+    basicstyle=\ttfamily\small\color{codeforeground},
+    commentstyle=\color{commentcolor}\textit,
+    keywordstyle=\color{keywordcolor}\bfseries,
+    stringstyle=\color{stringcolor},
+    identifierstyle=\color{identifiercolor},
+    numberstyle=\tiny\color{commentcolor},
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=10pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=4,
+    frame=single,
+    rulecolor=\color{commentcolor},
+    xleftmargin=15pt,
+    aboveskip=10pt,
+    belowskip=10pt
+}
+\lstset{style=physicscodestyle}
+
+% ============================================================================
+% BIBLIOGRAPHY AND REFERENCES
+% ============================================================================
+\usepackage[numbers,square,sort&compress]{natbib} % Bibliography
+\usepackage[hyphens]{url}                          % URL line breaking
+\usepackage[hidelinks]{hyperref}                   % Hyperlinks
+\usepackage{cleveref}                             % Intelligent cross-refs
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=false,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue,
+    pdfborderstyle={/S/U/W 1}
+}
+
+% URL breaking
+\def\UrlBreaks{\do\/\do-\do\_\do\.}
+
+% ============================================================================
+% LANGUAGE AND TEXT
+% ============================================================================
+\usepackage[ngerman,english]{babel} % Language support (switch to english)
+\usepackage{parskip}                % Paragraph spacing without indentation
+\usepackage{comment}                % Multi-line comments
+\usepackage{xspace}                 % Intelligent spacing after macros
+
+% ============================================================================
+% PAGE LAYOUT
+% ============================================================================
+\usepackage{fancyhdr}               % Custom headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[RE]{\leftmark}
+\fancyhead[LO]{\rightmark}
+
+% ============================================================================
+% CUSTOM MATHEMATICAL COMMANDS
+% ============================================================================
+
+% Number sets
+\newcommand{\N}{\mathbb{N}}         % Natural numbers
+\newcommand{\Z}{\mathbb{Z}}         % Integers
+\newcommand{\Q}{\mathbb{Q}}         % Rational numbers
+\newcommand{\R}{\mathbb{R}}         % Real numbers
+\newcommand{\C}{\mathbb{C}}         % Complex numbers
+
+% Mathematical constants
+\newcommand{\D}{\mathrm{d}}         % Differential d
+\newcommand{\E}{\mathrm{e}}         % Euler's constant
+\newcommand{\I}{\mathrm{i}}         % Imaginary unit
+
+% Vectors and matrices
+\newcommand{\bs}{\boldsymbol}       % Bold math symbols (vectors)
+\newcommand{\1}{\mathbbm{1}}        % Identity matrix
+\DeclareMathOperator{\diag}{diag}   % Diagonal matrix
+
+% Quantum mechanics
+% Note: The braket package (loaded above) provides \bra, \ket, \braket commands
+% The commands below are commented out to avoid conflicts
+% If you remove the braket package, uncomment these custom implementations:
+% \newcommand{\ket}[1]{\left|#1\right\rangle}      % Ket
+% \newcommand{\bra}[1]{\left\langle#1\right|}      % Bra
+% \newcommand{\braket}[2]{\left\langle#1|#2\right\rangle} % Bracket
+\newcommand{\ketbra}[2]{\left|#1\right\rangle\left\langle#2\right|} % Ket-bra (not in braket package)
+
+% Operators
+\newcommand*\Laplace{\mathop{}\!\mathbin\bigtriangleup}  % Laplace operator
+\newcommand*\Quabla{\mathop{}\!\mathbin\Box}             % d'Alembert operator
+\DeclareMathOperator{\Tr}{Tr}                             % Trace
+\DeclareMathOperator{\tr}{tr}                             % Trace (lowercase)
+
+% Derivatives (extended from physics package)
+\newcommand{\pderiv}[2]{\frac{\partial #1}{\partial #2}} % Partial derivative
+\newcommand{\ppderiv}[2]{\frac{\partial^2 #1}{\partial #2^2}} % Second partial
+
+% Common physics notation
+\newcommand{\avg}[1]{\left\langle #1 \right\rangle}     % Average/expectation
+\newcommand{\abs}[1]{\left|#1\right|}                   % Absolute value
+\newcommand{\norm}[1]{\left\|#1\right\|}                % Norm
+
+% ============================================================================
+% THEOREM ENVIRONMENTS
+% ============================================================================
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{note}[theorem]{Note}
+
+% ============================================================================
+% ADDITIONAL CUSTOMIZATIONS
+% ============================================================================
+
+% Better table of contents
+\usepackage{tocloft}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+
+% Section title formatting
+\usepackage{titlesec}
+
+% Better enumerations
+\usepackage{enumitem}
+
+\endinput

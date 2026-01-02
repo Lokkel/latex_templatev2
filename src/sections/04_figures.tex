@@ -1,0 +1,125 @@
+\section{Figures and Plots}
+\label{sec:figures}
+
+\subsection{Including Images}
+Basic image inclusion with proper caption and label:
+
+% Uncomment when you add an image file
+% \begin{figure}[h]
+%     \centering
+%     \includegraphics[width=0.6\textwidth]{example_image.pdf}
+%     \caption{Example of including an external image.}
+%     \label{fig:example}
+% \end{figure}
+
+\subsection{TikZ Diagrams}
+The \texttt{tikz} package allows creating vector graphics directly in \LaTeX:
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[scale=1.5]
+        % Coordinate system
+        \draw[->] (-0.5,0) -- (4,0) node[right] {$x$};
+        \draw[->] (0,-0.5) -- (0,3) node[above] {$V(x)$};
+        
+        % Potential well
+        \draw[thick, blue] (0,2.5) -- (0.5,2.5);
+        \draw[thick, blue] (0.5,2.5) -- (0.5,0);
+        \draw[thick, blue] (0.5,0) -- (2.5,0);
+        \draw[thick, blue] (2.5,0) -- (2.5,2.5);
+        \draw[thick, blue] (2.5,2.5) -- (3.5,2.5);
+        
+        % Energy levels
+        \draw[dashed, red] (0.5,0.5) -- (2.5,0.5) node[midway, above] {$E_1$};
+        \draw[dashed, red] (0.5,1.2) -- (2.5,1.2) node[midway, above] {$E_2$};
+        \draw[dashed, red] (0.5,1.8) -- (2.5,1.8) node[midway, above] {$E_3$};
+        
+        % Labels
+        \node at (1.5,-0.3) {$L$};
+        \node at (3,2.7) {$V_0$};
+    \end{tikzpicture}
+    \caption{Infinite square well potential with discrete energy levels.}
+    \label{fig:potential-well}
+\end{figure}
+
+\subsection{PGFPlots}
+Create professional plots with \texttt{pgfplots}:
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.8\textwidth,
+            height=6cm,
+            xlabel={Energy $E$ [\si{\electronvolt}]},
+            ylabel={Cross section $\sigma$ [\si{\barn}]},
+            xmin=0, xmax=10,
+            ymin=0, ymax=100,
+            grid=major,
+            legend pos=north east
+        ]
+        \addplot[blue, thick, samples=100, domain=0.1:10] 
+            {80/(x^2)};
+        \addlegendentry{$\sigma \propto 1/E^2$}
+        
+        \addplot[red, thick, samples=100, domain=0.1:10] 
+            {50*exp(-x/2)};
+        \addlegendentry{$\sigma \propto e^{-E/E_0}$}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Example scattering cross sections as a function of energy.}
+    \label{fig:cross-section}
+\end{figure}
+
+\subsection{Circuit Diagrams}
+The \texttt{circuitikz} package is perfect for electronic circuits:
+
+\begin{figure}[h]
+    \centering
+    \begin{circuitikz}[scale=1.2]
+        \draw (0,0) to[battery1, l=$V_0$] (0,2)
+              to[R, l=$R_1$] (2,2)
+              to[C, l=$C$] (2,0) -- (0,0);
+        \draw (2,2) to[R, l=$R_2$] (4,2)
+              to[L, l=$L$] (4,0) -- (2,0);
+        \draw (4,2) -- (5,2) to[short, -o] (5,2) node[right] {$V_{out}$};
+        \draw (4,0) -- (5,0) to[short, -o] (5,0) node[right] {$GND$};
+    \end{circuitikz}
+    \caption{Example RLC circuit with voltage source.}
+    \label{fig:rlc-circuit}
+\end{figure}
+
+\subsection{Subfigures}
+Multiple related figures using \texttt{subcaption}:
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.8]
+            \draw[->] (0,0) -- (3,0) node[right] {$x$};
+            \draw[->] (0,0) -- (0,2.5) node[above] {$\psi(x)$};
+            \draw[blue, thick, domain=0:2.5, samples=100] 
+                plot (\x, {1.5*sin(180*\x/2.5 r)});
+        \end{tikzpicture}
+        \caption{$n=1$ ground state}
+        \label{fig:wavefunction-1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.8]
+            \draw[->] (0,0) -- (3,0) node[right] {$x$};
+            \draw[->] (0,-1.5) -- (0,1.5) node[above] {$\psi(x)$};
+            \draw[blue, thick, domain=0:2.5, samples=100] 
+                plot (\x, {1.2*sin(2*180*\x/2.5 r)});
+        \end{tikzpicture}
+        \caption{$n=2$ first excited state}
+        \label{fig:wavefunction-2}
+    \end{subfigure}
+    \caption{Wave functions for a particle in an infinite square well.}
+    \label{fig:wavefunctions}
+\end{figure}
+
+\subsection{Using Cleveref}
+Reference figures elegantly: \Cref{fig:potential-well} shows the potential, while \cref{fig:cross-section} displays cross sections. Multiple references: \cref{fig:wavefunction-1,fig:wavefunction-2}.
