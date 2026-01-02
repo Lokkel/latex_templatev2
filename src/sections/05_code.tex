@@ -1,0 +1,121 @@
+\section{Code Listings}
+\label{sec:code}
+
+The template includes syntax highlighting for code with the \texttt{listings} package.
+
+\subsection{Python Example}
+Here's a Python script for numerical integration:
+
+\begin{lstlisting}[language=Python, caption={Numerical integration using Simpson's rule}, label={lst:simpson}]
+import numpy as np
+
+def simpsons_rule(f, a, b, n):
+    """
+    Integrate function f from a to b using Simpson's rule
+    with n intervals (n must be even)
+    """
+    if n % 2 != 0:
+        raise ValueError("n must be even")
+    
+    h = (b - a) / n
+    x = np.linspace(a, b, n + 1)
+    y = f(x)
+    
+    # Simpson's rule coefficients
+    coeffs = np.ones(n + 1)
+    coeffs[1:-1:2] = 4
+    coeffs[2:-1:2] = 2
+    
+    integral = h / 3 * np.sum(coeffs * y)
+    return integral
+
+# Example: integrate sin(x) from 0 to pi
+result = simpsons_rule(np.sin, 0, np.pi, 100)
+print(f"Integral of sin(x) from 0 to pi: {result:.6f}")
+# Expected: 2.0
+\end{lstlisting}
+
+\subsection{C++ Example}
+Monte Carlo simulation in C++:
+
+\begin{lstlisting}[language=C++, caption={Monte Carlo calculation of $\pi$}, label={lst:monte-carlo}]
+#include <iostream>
+#include <random>
+#include <cmath>
+
+double estimate_pi(int num_samples) {
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_real_distribution<> dis(0.0, 1.0);
+    
+    int inside_circle = 0;
+    
+    for (int i = 0; i < num_samples; ++i) {
+        double x = dis(gen);
+        double y = dis(gen);
+        
+        if (x*x + y*y <= 1.0) {
+            inside_circle++;
+        }
+    }
+    
+    return 4.0 * inside_circle / num_samples;
+}
+
+int main() {
+    int N = 1000000;
+    double pi_estimate = estimate_pi(N);
+    std::cout << "Pi estimate: " << pi_estimate << std::endl;
+    std::cout << "Error: " << std::abs(pi_estimate - M_PI) << std::endl;
+    return 0;
+}
+\end{lstlisting}
+
+\subsection{MATLAB/Octave Example}
+Plotting quantum harmonic oscillator wave functions:
+
+\begin{lstlisting}[language=Matlab, caption={Harmonic oscillator wave functions}, label={lst:harmonic-oscillator}]
+% Parameters
+m = 1;          % mass
+omega = 1;      % angular frequency
+hbar = 1;       % reduced Planck constant
+x = linspace(-5, 5, 1000);
+
+% Hermite polynomials (first few)
+H0 = @(x) 1;
+H1 = @(x) 2*x;
+H2 = @(x) 4*x.^2 - 2;
+H3 = @(x) 8*x.^3 - 12*x;
+
+% Wave function for quantum number n
+psi = @(n, x, H) (m*omega/(pi*hbar))^(1/4) * ...
+    1/sqrt(2^n * factorial(n)) * ...
+    exp(-m*omega*x.^2/(2*hbar)) .* H(sqrt(m*omega/hbar)*x);
+
+% Plot
+figure;
+hold on;
+plot(x, psi(0, x, H0), 'LineWidth', 2);
+plot(x, psi(1, x, H1), 'LineWidth', 2);
+plot(x, psi(2, x, H2), 'LineWidth', 2);
+plot(x, psi(3, x, H3), 'LineWidth', 2);
+legend('n=0', 'n=1', 'n=2', 'n=3');
+xlabel('Position x');
+ylabel('\psi(x)');
+title('Quantum Harmonic Oscillator Wave Functions');
+grid on;
+\end{lstlisting}
+
+\subsection{Including External Code Files}
+You can also include code from external files. The template includes an example Python script that you can include:
+
+% Uncomment the line below to include the example Numerov solver in your document
+% \lstinputlisting[language=Python, caption={Numerov method for Schrödinger equation}]{code/example_numerov.py}
+
+This is particularly useful for long code files that you want to keep separate from your LaTeX document.
+
+\subsection{Inline Code}
+For short code snippets, use inline code: \lstinline|E = m*c**2| in Python, or \lstinline|double E = m * c * c;| in C++.
+
+\subsection{Referencing Code Listings}
+Reference code using cleveref: See \cref{lst:simpson} for integration or \cref{lst:monte-carlo} for Monte Carlo methods.

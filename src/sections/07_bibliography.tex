@@ -1,0 +1,32 @@
+\section{Bibliography and Citations}
+\label{sec:bibliography}
+
+\subsection{Citing References}
+The template uses \texttt{natbib} for bibliography management. You can cite references in several ways:
+
+\begin{itemize}
+    \item Textual citation: \citet{sauliGEMNewConcept1997} introduced the GEM detector.
+    \item Parenthetical citation: GEM detectors are widely used \citep{sauliGasElectronMultiplier2016}.
+    \item Multiple citations: Several studies \citep{abbasStudyDischargeShort2025,sauliGEMNewConcept1997,sauliGasElectronMultiplier2016} discuss this topic.
+    \item Citation with page: As shown in \citep[p.~15]{bergerElementarteilchenphysikGrundlagenModernen2024a}.
+\end{itemize}
+
+\subsection{Adding References}
+Add your references to the \texttt{refs.bib} file in BibTeX format. Common entry types include:
+\begin{itemize}
+    \item \texttt{@article} for journal articles
+    \item \texttt{@book} for books
+    \item \texttt{@inproceedings} for conference papers
+    \item \texttt{@phdthesis} for dissertations
+    \item \texttt{@misc} for online resources
+\end{itemize}
+
+\subsection{Compiling with Bibliography}
+To compile your document with bibliography:
+\begin{enumerate}
+    \item Run \texttt{pdflatex main.tex}
+    \item Run \texttt{bibtex main}
+    \item Run \texttt{pdflatex main.tex} (twice)
+\end{enumerate}
+
+Or use \texttt{latexmk} which handles this automatically.
