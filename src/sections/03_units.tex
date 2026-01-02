@@ -1,0 +1,72 @@
+\section{Units and Quantities}
+\label{sec:units}
+
+The \texttt{siunitx} package provides proper formatting for SI units and quantities.
+
+\subsection{Basic Units}
+\begin{itemize}
+    \item Length: $\SI{1.5}{\meter}$, $\SI{5}{\kilo\meter}$, $\SI{10}{\nano\meter}$
+    \item Mass: $\SI{2.5}{\kilogram}$, $\SI{100}{\gram}$
+    \item Time: $\SI{3.2}{\second}$, $\SI{10}{\micro\second}$, $\SI{5}{\nano\second}$
+    \item Energy: $\SI{1.6e-19}{\joule}$, $\SI{13.6}{\electronvolt}$, $\SI{100}{\giga\electronvolt}$
+\end{itemize}
+
+\subsection{Compound Units}
+\begin{itemize}
+    \item Velocity: $c = \SI{3e8}{\meter\per\second}$
+    \item Acceleration: $g = \SI{9.81}{\meter\per\second\squared}$
+    \item Force: $F = \SI{10}{\newton} = \SI{10}{\kilogram\meter\per\second\squared}$
+    \item Electric field: $\SI{1e5}{\volt\per\meter}$
+    \item Magnetic field: $\SI{1}{\tesla} = \SI{1}{\kilogram\per\ampere\per\second\squared}$
+\end{itemize}
+
+\subsection{Uncertainties}
+The package handles uncertainties elegantly:
+\begin{equation}
+    E_0 = mc^2 = \SI{0.511 +- 0.001}{\mega\electronvolt}
+\end{equation}
+
+Measurement example:
+\begin{equation}
+    \lambda = \SI{632.8(2)}{\nano\meter}
+\end{equation}
+
+\subsection{Scientific Notation}
+Large and small numbers:
+\begin{itemize}
+    \item Planck's constant: $h = \SI{6.626e-34}{\joule\second}$
+    \item Fine structure constant: $\alpha = \num{7.297e-3} \approx 1/137$
+    \item Avogadro's number: $N_A = \SI{6.022e23}{\per\mole}$
+\end{itemize}
+
+\subsection{Ranges and Lists}
+Temperature range: \SIrange{10}{100}{\kelvin}
+
+Energy levels: \SIlist{1.5;2.3;4.7}{\electronvolt}
+
+\subsection{Tables with Units}
+Example of experimental data:
+
+\begin{table}[h]
+\centering
+\caption{Spectral lines of hydrogen atom}
+\label{tab:hydrogen-lines}
+\begin{tabular}{lccc}
+\toprule
+Transition & Wavelength & Energy & Series \\
+\midrule
+$n=2 \to n=1$ & \SI{121.6}{\nano\meter} & \SI{10.2}{\electronvolt} & Lyman \\
+$n=3 \to n=2$ & \SI{656.3}{\nano\meter} & \SI{1.89}{\electronvolt} & Balmer \\
+$n=4 \to n=3$ & \SI{1875}{\nano\meter} & \SI{0.66}{\electronvolt} & Paschen \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Physical Constants}
+Common constants formatted properly:
+\begin{align}
+    c &= \SI{299792458}{\meter\per\second} \\
+    \hbar &= \SI{1.055e-34}{\joule\second} \\
+    k_B &= \SI{1.381e-23}{\joule\per\kelvin} \\
+    G &= \SI{6.674e-11}{\meter\cubed\per\kilogram\per\second\squared}
+\end{align}
