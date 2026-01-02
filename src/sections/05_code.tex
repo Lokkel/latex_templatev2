@@ -107,10 +107,12 @@ grid on;
 \end{lstlisting}
 
 \subsection{Including External Code Files}
-You can also include code from external files:
+You can also include code from external files. The template includes an example Python script that you can include:
 
-% Uncomment to include the example Numerov solver
+% Uncomment the line below to include the example Numerov solver in your document
 % \lstinputlisting[language=Python, caption={Numerov method for Schrödinger equation}]{code/example_numerov.py}
+
+This is particularly useful for long code files that you want to keep separate from your LaTeX document.
 
 \subsection{Inline Code}
 For short code snippets, use inline code: \lstinline|E = m*c**2| in Python, or \lstinline|double E = m * c * c;| in C++.

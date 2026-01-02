@@ -41,7 +41,16 @@ Useful for temporarily removing sections or leaving notes.
 The template uses \texttt{fancyhdr} for custom headers and footers. Modify these in the style file to customize your document appearance.
 
 \subsection{Feynman Diagrams}
-For particle physics, the \texttt{feynmp} package (requires \texttt{metapost}) or \texttt{tikz-feynman} can create Feynman diagrams. Note: These require additional compilation steps.
+For particle physics, the \texttt{feynmp} package (included in this template) can create Feynman diagrams. 
+
+\textbf{Note:} \texttt{feynmp} requires additional compilation steps:
+\begin{enumerate}
+    \item Run \texttt{pdflatex} on your document
+    \item Run \texttt{mpost} on generated \texttt{.mp} files
+    \item Run \texttt{pdflatex} again
+\end{enumerate}
+
+Alternatively, use \texttt{tikz-feynman} package which doesn't require metapost but needs LuaLaTeX for automatic diagram layout.
 
 \subsection{Tips for Large Documents}
 For thesis or long reports:

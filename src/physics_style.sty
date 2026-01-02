@@ -151,10 +151,11 @@
 
 % Quantum mechanics
 % Note: The braket package (loaded above) provides \bra, \ket, \braket commands
-% If you prefer custom implementations or need \ketbra, uncomment below:
-% \renewcommand{\ket}[1]{\left|#1\right\rangle}      % Ket
-% \renewcommand{\bra}[1]{\left\langle#1\right|}      % Bra
-% \renewcommand{\braket}[2]{\left\langle#1|#2\right\rangle} % Bracket
+% The commands below are commented out to avoid conflicts
+% If you remove the braket package, uncomment these custom implementations:
+% \newcommand{\ket}[1]{\left|#1\right\rangle}      % Ket
+% \newcommand{\bra}[1]{\left\langle#1\right|}      % Bra
+% \newcommand{\braket}[2]{\left\langle#1|#2\right\rangle} % Bracket
 \newcommand{\ketbra}[2]{\left|#1\right\rangle\left\langle#2\right|} % Ket-bra (not in braket package)
 
 % Operators
