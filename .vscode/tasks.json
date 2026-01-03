@@ -1,0 +1,29 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "LaTeX with Biber",
+            "type": "shell",
+            "command": "latexmk",
+            "args": [
+                "-pdf",
+                "-biber",
+                "-output-directory=../out",
+                "main.tex"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/src"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$latex"
+            ],
+            "presentation": {
+                "reveal": "always"
+            }
+        }
+    ]
+}

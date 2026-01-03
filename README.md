@@ -327,3 +327,14 @@ This template is available under the MIT License. Use it freely for your academi
 - ✅ All major operating systems (Windows, macOS, Linux)
 
 **Start writing your APA-perfect psychology paper today!** 📝✨
+
+
+
+
+to run:
+cd /Users/milan/PycharmProjects/latex_templatev2/src
+
+rm -rf ../out/main.* 
+
+latexmk -pdf -output-directory=../out main.tex
+
