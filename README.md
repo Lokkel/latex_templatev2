@@ -224,12 +224,15 @@ APA manuscripts require double-spacing, but you may prefer single or 1.5 spacing
 
 This template includes comprehensive documentation:
 
-- **[QUICK_START_PSYCHOLOGY.md](QUICK_START_PSYCHOLOGY.md)** - Get started in 5 minutes
-- **[APA_CITATION_GUIDE.md](APA_CITATION_GUIDE.md)** - Complete guide to APA 7th edition citations
-- **[VSCODE_SETUP.md](VSCODE_SETUP.md)** - VS Code configuration and productivity tips
-- **[CHANGELOG_PSYCHOLOGY.md](CHANGELOG_PSYCHOLOGY.md)** - What changed from physics template
+- **[QUICK_START_PSYCHOLOGY.md](QUICK_START_PSYCHOLOGY.md)** - Get started in 5 minutes ⚡
+- **[APA_CITATION_GUIDE.md](APA_CITATION_GUIDE.md)** - Complete guide to APA 7th edition citations 📖
+- **[APA_CHECKLIST.md](APA_CHECKLIST.md)** - Comprehensive checklist before submission ✓
+- **[VSCODE_SETUP.md](VSCODE_SETUP.md)** - VS Code configuration and productivity tips 💻
+- **[CHANGELOG_PSYCHOLOGY.md](CHANGELOG_PSYCHOLOGY.md)** - What changed from physics template 📝
 
-Start with the Quick Start guide if you're new to LaTeX!
+**New to LaTeX?** Start with [QUICK_START_PSYCHOLOGY.md](QUICK_START_PSYCHOLOGY.md)!
+
+**Submitting soon?** Use [APA_CHECKLIST.md](APA_CHECKLIST.md) to verify everything is correct!
 
 ## 📚 Essential APA Resources
 
