@@ -1,16 +1,44 @@
 \section{Introduction}
 \label{sec:introduction}
 
-This is a LaTeX template designed for physics students writing academic documents, reports, and theses. This document demonstrates the key features and packages included in this template.
+This section demonstrates how to write an APA-style introduction for a psychology paper. The introduction should provide background information, review relevant literature, state the research question or hypothesis, and explain the significance of the study.
 
-The template includes:
-\begin{itemize}
-    \item Mathematical typesetting with \texttt{amsmath}, \texttt{physics}, and custom commands
-    \item SI units with \texttt{siunitx}
-    \item High-quality figures with \texttt{tikz} and \texttt{pgfplots}
-    \item Code listings with syntax highlighting
-    \item Bibliography management with \texttt{natbib}
-    \item And many more useful packages for physics documents
-\end{itemize}
+\subsection{Literature Review and Citations}
 
-In the following sections, we provide practical examples of how to use each feature.
+In APA style, there are different ways to cite sources depending on how you integrate them into your text. The template uses \texttt{biblatex-apa} which provides full APA 7th edition compliance.
+
+\subsubsection{Narrative Citations}
+When the author's name is part of the sentence, use \texttt{\textbackslash{}textcite} or \texttt{\textbackslash{}citet}:
+
+\textcite{sauliGEMNewConcept1997} introduced a novel approach to understanding cognitive processes.
+
+\subsubsection{Parenthetical Citations}
+When the citation is in parentheses at the end of the sentence, use \texttt{\textbackslash{}parencite} or \texttt{\textbackslash{}citep}:
+
+Recent research has shown significant effects of environmental factors on behavior \parencite{sauliGasElectronMultiplier2016}.
+
+\subsubsection{Multiple Citations}
+For multiple sources, separate them with semicolons (automatically handled by biblatex-apa):
+
+Several studies have examined this phenomenon \parencite{sauliGEMNewConcept1997,sauliGasElectronMultiplier2016,abbasStudyDischargeShort2025}.
+
+\subsubsection{Citations with Page Numbers}
+When citing specific pages or sections:
+
+As noted by \textcite[p.~42]{bergerElementarteilchenphysikGrundlagenModernen2024a}, this theory has wide-ranging implications.
+
+\subsection{Research Questions and Hypotheses}
+
+Clearly state your research questions or hypotheses. Use the custom environments provided:
+
+\begin{hypothesis}
+Participants who receive positive feedback will show greater persistence on challenging tasks compared to those who receive negative feedback.
+\end{hypothesis}
+
+\begin{prediction}
+We predict that the experimental group will demonstrate significantly higher performance scores than the control group, \stat{t}{58}{3.45}{< .001}.
+\end{prediction}
+
+\subsection{Significance of the Study}
+
+Explain why your research is important and what contributions it makes to the field of psychology. This helps readers understand the relevance and potential impact of your work.

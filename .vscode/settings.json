@@ -43,12 +43,28 @@
             "args": [
                 "%DOCFILE%"
             ]
+        },
+        {
+            "name": "biber",
+            "command": "biber",
+            "args": [
+                "%DOCFILE%"
+            ]
         }
     ],
     "latex-workshop.latex.recipes": [
         {
             "name": "latexmk",
             "tools": ["latexmk"]
+        },
+        {
+            "name": "pdflatex -> biber -> pdflatex*2",
+            "tools": [
+                "pdflatex",
+                "biber",
+                "pdflatex",
+                "pdflatex"
+            ]
         }
     ],
     "latex-workshop.latex.build.forceRecipeUsage": true,

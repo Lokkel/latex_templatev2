@@ -1,50 +1,49 @@
 %===============================================================================
-% LaTeX Template for Physics Students
+% LaTeX Template for Psychology Students
 %===============================================================================
-% This template is designed for master's physics students writing academic
-% documents, reports, and theses in VS Code.
+% This template is designed for psychology students writing academic
+% documents, research papers, reports, and theses in VS Code.
 %
 % Key features:
-% - Comprehensive physics packages (amsmath, physics, siunitx, etc.)
-% - Professional figure creation (tikz, pgfplots, circuitikz)
-% - Code listings with syntax highlighting
+% - APA 7th edition citation style (fully compliant)
+% - Professional formatting for psychology papers
+% - Statistical notation and reporting helpers
+% - Code listings for R, Python, SPSS
 % - Organized file structure with sections
-% - Custom mathematical commands
-% - Bibliography management
+% - Figure and table support following APA guidelines
+% - VSCode LaTeX Workshop integration
 %===============================================================================
 
-\documentclass[a4paper,11pt,twoside,openright]{report}
+\documentclass[a4paper,12pt,oneside]{article}
 
-% Page geometry
+% Page geometry (APA 7th edition: 1-inch margins)
 \usepackage[
     a4paper,
-    bindingoffset=0.5cm,
-    hmargin={2.5cm, 2.5cm},
-    vmargin={2.5cm, 2.5cm}
+    left=2.54cm,
+    right=2.54cm,
+    top=2.54cm,
+    bottom=2.54cm
 ]{geometry}
 
 % Main style package (contains all necessary packages and commands)
-\usepackage{physics_style}
+\usepackage{psychology_style}
 
-% Language - English by default, German available
-% To switch to German, change to: \selectlanguage{ngerman}
-\selectlanguage{english}
+% Add bibliography resource (refs.bib file)
+\addbibresource{refs.bib}
 
 %===============================================================================
-% DOCUMENT METADATA
+% DOCUMENT METADATA (APA Style)
 %===============================================================================
-\title{LaTeX Template for Physics Students\\
-       \large A Comprehensive Guide and Example Document}
+\title{LaTeX Template for Psychology Students: A Comprehensive Guide and Example Document}
 \author{Your Name\\
-        Department of Physics\\
+        Department of Psychology\\
         Your University}
 \date{\today}
 
-\setlength{\headheight}{14pt}
+% Set running head (appears in page headers)
+\runninghead{Psychology LaTeX Template}
 
-\hypersetup{
-  hidelinks=true  % remove colored boxes/underlines and color
-}
+\setlength{\headheight}{14pt}
 
 %===============================================================================
 % BEGIN DOCUMENT
@@ -52,97 +51,105 @@
 \begin{document}
 
 %===============================================================================
-% TITLE PAGE
+% TITLE PAGE (APA Style)
 %===============================================================================
 \maketitle
 
 %===============================================================================
-% ABSTRACT
+% ABSTRACT (APA Format: 150-250 words)
 %===============================================================================
 \begin{abstract}
-This document serves as both a template and a comprehensive guide for physics students writing \LaTeX{} documents in VS Code. It demonstrates the usage of various packages and features included in this template, including mathematical typesetting, SI units, figures, plots, code listings, and more.
+This document serves as a comprehensive template and guide for psychology students writing \LaTeX{} documents in VS Code with full APA 7th edition compliance. The template demonstrates essential features for psychology research papers, including proper citation formatting, statistical reporting, tables, figures, and methodological descriptions.
 
-The template is organized with a clear file structure: the main document includes section files from the \texttt{sections/} directory, figures are stored in \texttt{figures/}, code examples in \texttt{code/}, and bibliography in \texttt{refs.bib}. All styling is contained in the \texttt{physics\_style.sty} package for easy customization.
+The template is organized with a clear file structure: the main document includes section files from the \texttt{sections/} directory, figures are stored in \texttt{figures/}, code examples in \texttt{code/}, and references in \texttt{refs.bib}. All APA-compliant styling is contained in the \texttt{psychology\_style.sty} package for easy customization.
 
-This template includes packages specifically useful for physics: \texttt{amsmath} for equations, \texttt{physics} for physics notation, \texttt{siunitx} for units, \texttt{tikz} and \texttt{pgfplots} for figures, \texttt{braket} for quantum mechanics, and many more.
+This template includes packages specifically useful for psychology research: \texttt{biblatex-apa} for APA 7th edition citations, \texttt{amsmath} for statistical notation, \texttt{booktabs} for APA-style tables, \texttt{tikz} for conceptual diagrams, and support for R, Python, and SPSS code listings. The template works seamlessly with VS Code's LaTeX Workshop extension and uses Biber as the backend for proper APA bibliography generation.
 
+Key features include automated APA formatting for in-text citations \parencite{sauliGEMNewConcept1997}, statistical reporting helpers, and proper handling of reference lists. This ensures your psychology papers meet publication standards from the start.
 
-\begin{equation}\label{eq:hello}
-    \bra{\psi} = \dv{x}{t}
-\end{equation}
-
-Look at \cref{eq:hello} \cite{betheZurTheorieDurchgangs1930}
-
+\keywords{LaTeX template, APA 7th edition, psychology research, citation management, academic writing}
 \end{abstract}
 
 %===============================================================================
-% TABLE OF CONTENTS
+% TABLE OF CONTENTS (Optional for APA papers)
 %===============================================================================
-\tableofcontents
-\clearpage
+% Note: APA 7th edition does not require a table of contents for journal articles
+% but it is often included in longer documents like theses and dissertations
+% \tableofcontents
+% \clearpage
 
 %===============================================================================
-% MAIN CONTENT
+% MAIN CONTENT (APA Structure: Introduction, Method, Results, Discussion)
 %===============================================================================
 % Each section is in a separate file for better organization
 % This makes it easier to manage large documents
 
 \input{sections/01_introduction}
-\input{sections/02_mathematics}
-\input{sections/03_units}
-\input{sections/04_figures}
-\input{sections/05_code}
-\input{sections/06_tables}
-\input{sections/07_bibliography}
-\input{sections/08_advanced}
+\input{sections/02_method}
+\input{sections/03_results}
+\input{sections/04_discussion}
+
+%===============================================================================
+% REFERENCES (APA 7th Edition)
+%===============================================================================
+% The bibliography is automatically generated from refs.bib
+% using biblatex-apa for full APA compliance
+\newpage
+\printbibliography[heading=bibintitle,title={References}]
 
 %===============================================================================
 % APPENDICES (Optional)
 %===============================================================================
+\newpage
 \appendix
-\chapter{Additional Resources}
-\section{Useful LaTeX Packages for Physics}
+\section{Additional Resources for Psychology Students}
+
+\subsection{Useful LaTeX Packages for Psychology}
 \begin{itemize}
-    \item \texttt{amsmath, amssymb, amsthm} -- Essential math packages
-    \item \texttt{physics} -- Physics notation shortcuts
-    \item \texttt{siunitx} -- SI units and quantities
-    \item \texttt{tikz, pgfplots} -- Create figures and plots
-    \item \texttt{circuitikz} -- Electronic circuit diagrams
-    \item \texttt{feynmp} -- Feynman diagrams (requires metapost)
-    \item \texttt{braket} -- Dirac notation
-    \item \texttt{tensor} -- Tensor notation
-    \item \texttt{listings} -- Code listings
-    \item \texttt{algorithm2e} -- Algorithm pseudocode
+    \item \texttt{biblatex-apa} -- APA 7th edition citations and references
+    \item \texttt{amsmath, amssymb} -- Mathematical notation for statistics
+    \item \texttt{siunitx} -- Proper number and unit formatting
+    \item \texttt{booktabs} -- Professional APA-style tables
+    \item \texttt{tikz} -- Conceptual diagrams and path models
+    \item \texttt{listings} -- Code listings for R, Python, SPSS
+    \item \texttt{csquotes} -- Context-sensitive quotations
+    \item \texttt{setspace} -- Control line spacing (double spacing for APA)
 \end{itemize}
 
-\section{Compilation Instructions}
-\subsection{Using LaTeX Workshop in VS Code}
-The template includes VS Code settings for the LaTeX Workshop extension:
+\subsection{Statistical Reporting Commands}
+This template includes custom commands for APA-style statistical reporting:
+\begin{itemize}
+    \item \texttt{\textbackslash{}stat\{t\}\{15\}\{3.45\}\{< .001\}} produces: \stat{t}{15}{3.45}{< .001}
+    \item \texttt{\textbackslash{}CI\{95\}\{2.3\}\{4.7\}} produces: \CI{95}{2.3}{4.7}
+    \item \texttt{\textbackslash{}MSD\{25.3\}\{4.2\}} produces: \MSD{25.3}{4.2}
+\end{itemize}
+
+\subsection{Compilation Instructions for VS Code}
+
+\subsubsection{Using LaTeX Workshop Extension (Recommended)}
+The template includes optimized VS Code settings for psychology papers:
 \begin{enumerate}
-    \item Install the LaTeX Workshop extension
-    \item Open \texttt{main.tex}
-    \item Press \texttt{Ctrl+Alt+B} (or \texttt{Cmd+Option+B} on Mac) to build
+    \item Install the LaTeX Workshop extension in VS Code
+    \item Open \texttt{main.tex} in VS Code
+    \item Press \texttt{Ctrl+Alt+B} (Windows/Linux) or \texttt{Cmd+Option+B} (Mac) to build
     \item The PDF will be generated in the \texttt{../out} directory
+    \item Press \texttt{Ctrl+Alt+V} to view the PDF
 \end{enumerate}
 
-\subsection{Command Line Compilation}
+\textbf{Important for APA Citations:} This template uses Biber (not BibTeX) as the backend for biblatex-apa. The VS Code settings are configured to use the correct compilation sequence automatically.
+
+\subsubsection{Command Line Compilation}
 From the \texttt{src/} directory:
 \begin{verbatim}
-# Using pdflatex
-pdflatex -output-directory=../out main.tex
-bibtex ../out/main
-pdflatex -output-directory=../out main.tex
-pdflatex -output-directory=../out main.tex
-
-# Using latexmk (recommended)
+# Using latexmk with biber (recommended for APA)
 latexmk -pdf -output-directory=../out main.tex
-\end{verbatim}
 
-%===============================================================================
-% BIBLIOGRAPHY
-%===============================================================================
-\bibliographystyle{unsrtnat}  % or use: plainnat, abbrvnat, etc.
-\bibliography{refs}
+# Manual compilation
+pdflatex -output-directory=../out main.tex
+biber ../out/main
+pdflatex -output-directory=../out main.tex
+pdflatex -output-directory=../out main.tex
+\end{verbatim}
 
 %===============================================================================
 % END DOCUMENT

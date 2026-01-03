@@ -1,0 +1,48 @@
+\section{Method}
+\label{sec:method}
+
+The Method section describes how the study was conducted. In APA style, this section typically includes subsections on participants, materials, procedure, and design. This allows readers to evaluate the methodology and replicate the study.
+
+\subsection{Participants}
+
+Describe your sample, including demographic information and how participants were recruited. For example:
+
+Sixty undergraduate students (\MSD{20.5}{2.3} years old, 35 women, 25 men) from a large Midwestern university participated in this study. Participants received course credit for their participation. All participants provided informed consent, and the study was approved by the university's Institutional Review Board.
+
+\subsection{Materials and Measures}
+
+Describe the materials, instruments, and measures used in your study:
+
+\subsubsection{Questionnaires}
+The study employed two validated questionnaires:
+
+\begin{itemize}
+    \item \textbf{Depression Scale}: A 20-item self-report questionnaire measuring depressive symptoms (Cronbach's $\alpha = .89$).
+    \item \textbf{Anxiety Inventory}: A 15-item measure of trait anxiety (Cronbach's $\alpha = .92$).
+\end{itemize}
+
+All items were rated on a 5-point Likert scale ranging from 1 (\textit{strongly disagree}) to 5 (\textit{strongly agree}).
+
+\subsubsection{Experimental Apparatus}
+Stimuli were presented on a 24-inch LCD monitor with a resolution of 1920 $\times$ 1080 pixels. Participants sat approximately 60 cm from the screen in a dimly lit room. Response times were recorded using a standard keyboard.
+
+\subsection{Procedure}
+
+Provide a step-by-step description of what participants did:
+
+\begin{procedure}
+Upon arrival, participants were seated in the experimental room and given instructions. The experiment consisted of three phases: (1) baseline assessment, (2) experimental manipulation, and (3) post-test assessment. Each session lasted approximately 45 minutes.
+
+During the baseline phase, participants completed the questionnaires. In the experimental phase, participants were randomly assigned to either the experimental condition (positive feedback) or the control condition (neutral feedback). Finally, participants completed the same questionnaires again in the post-test phase.
+\end{procedure}
+
+\subsection{Design and Data Analysis}
+
+Describe your research design and planned analyses:
+
+The study employed a 2 (condition: experimental vs. control) $\times$ 2 (time: pre-test vs. post-test) mixed factorial design. The between-subjects factor was condition, and the within-subjects factor was time. 
+
+Data were analyzed using repeated measures ANOVA with condition as a between-subjects factor and time as a within-subjects factor. Post-hoc comparisons were conducted using Bonferroni corrections. Effect sizes are reported as partial eta-squared ($\eta_p^2$). Statistical significance was set at $\alpha = .05$ for all analyses.
+
+\subsubsection{Statistical Software}
+All analyses were conducted using R (Version 4.3.0) with the following packages: \texttt{tidyverse} for data manipulation, \texttt{lme4} for mixed-effects models, and \texttt{ggplot2} for data visualization. The complete analysis code is available in the appendix.
