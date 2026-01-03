@@ -2,6 +2,22 @@
 
 A comprehensive and professionally formatted LaTeX template designed specifically for psychology students writing academic papers, research reports, and theses in VS Code. This template provides **full APA 7th edition compliance** for citations and formatting, ensuring your work meets publication standards from the start.
 
+> **⚠️ Important**: This template uses **Biber** (not BibTeX) for perfect APA 7th edition citations. Everything is pre-configured in VS Code - just press Ctrl+Alt+B to compile!
+
+## 📋 Table of Contents
+
+- [Key Features](#-key-features)
+- [File Structure](#️-organized-file-structure)
+- [Quick Start](#-quick-start)
+- [Compilation](#-compilation)
+- [How to Use](#-how-to-use-this-template)
+- [Documentation](#-documentation)
+- [APA Resources](#-essential-apa-resources)
+- [Tips for Psychology Papers](#-tips-for-psychology-papers)
+- [Troubleshooting](#-troubleshooting)
+- [Contributing](#-contributing)
+- [License](#-license)
+
 ## ✨ Key Features
 
 ### 📖 Full APA 7th Edition Compliance
@@ -203,6 +219,17 @@ APA manuscripts require double-spacing, but you may prefer single or 1.5 spacing
 \onehalfspacing   % or
 \singlespacing
 ```
+
+## 📚 Documentation
+
+This template includes comprehensive documentation:
+
+- **[QUICK_START_PSYCHOLOGY.md](QUICK_START_PSYCHOLOGY.md)** - Get started in 5 minutes
+- **[APA_CITATION_GUIDE.md](APA_CITATION_GUIDE.md)** - Complete guide to APA 7th edition citations
+- **[VSCODE_SETUP.md](VSCODE_SETUP.md)** - VS Code configuration and productivity tips
+- **[CHANGELOG_PSYCHOLOGY.md](CHANGELOG_PSYCHOLOGY.md)** - What changed from physics template
+
+Start with the Quick Start guide if you're new to LaTeX!
 
 ## 📚 Essential APA Resources
 
