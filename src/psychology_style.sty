@@ -113,9 +113,16 @@
 % ============================================================================
 % HYPERLINKS AND CROSS-REFERENCES
 % ============================================================================
-\usepackage[hyphens]{url}                          % URL line breaking
-\usepackage[hidelinks]{hyperref}        
+\usepackage[hidelinks,hyphens]{hyperref}          % Hyperlinks with URL line breaking
 \usepackage{cleveref}                             % Intelligent cross-refs
+
+\hypersetup{
+    hidelinks=true,
+    colorlinks=false,
+    pdfborderstyle={/S/U/W 0}  % No borders
+}
+
+
 
 % Hyperlink setup (APA prefers no colored links)
 \hypersetup{
