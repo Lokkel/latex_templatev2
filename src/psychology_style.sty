@@ -1,0 +1,241 @@
+% ============================================================================
+% Psychology Style Package for Psychology Students
+% ============================================================================
+% This style file contains essential packages and custom commands for 
+% psychology documents with APA 7th edition formatting, including proper
+% citation management, document structure, and statistical reporting.
+% ============================================================================
+
+\ProvidesPackage{psychology_style}
+
+% ============================================================================
+% APA 7TH EDITION BIBLIOGRAPHY AND CITATIONS (CRITICAL!)
+% ============================================================================
+% Using biblatex-apa for full APA 7th edition compliance
+\usepackage[
+    style=apa,
+    backend=biber,
+    natbib=true,
+    sortcites=true,
+    sorting=nyt
+]{biblatex}
+\DeclareLanguageMapping{english}{english-apa}
+\DeclareLanguageMapping{american}{american-apa}
+
+% ============================================================================
+% MATHEMATICAL PACKAGES (for statistics)
+% ============================================================================
+\usepackage{amsmath}        % Enhanced math environments
+\usepackage{amssymb}        % Additional math symbols
+\usepackage{amsthm}         % Theorem environments
+\usepackage{mathtools}      % Extensions to amsmath
+
+% ============================================================================
+% STATISTICAL NOTATION
+% ============================================================================
+\usepackage{siunitx}        % For precise number formatting
+\sisetup{
+    separate-uncertainty=true,
+    multi-part-units=single,
+    per-mode=symbol
+}
+
+% ============================================================================
+% FIGURES, GRAPHICS AND TABLES
+% ============================================================================
+\usepackage{graphicx}       % Include graphics
+\usepackage{float}          % Better float placement with [H]
+\usepackage{caption}        % Customize captions
+\usepackage{subcaption}     % Subfigures and subcaptions
+\usepackage{tabularx}       % Tables with variable column width
+\usepackage{booktabs}       % Professional table formatting (APA style)
+\usepackage{multirow}       % Multirow table cells
+\usepackage{array}          % Extended array and tabular
+\usepackage{longtable}      % Tables spanning multiple pages
+
+% Set graphics path
+\graphicspath{{figures/}}
+
+% ============================================================================
+% TIKZ FOR DIAGRAMS (useful for conceptual models, path diagrams)
+% ============================================================================
+\usepackage{tikz}           % Create diagrams
+\usepackage{pgfplots}       % Create plots and graphs
+\pgfplotsset{compat=1.18}   % Set compatibility version
+\usetikzlibrary{shapes.geometric, arrows, positioning, calc}
+
+% Define styles for psychology diagrams
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, 
+                       text centered, draw=black, fill=blue!10]
+\tikzstyle{decision} = [diamond, minimum width=3cm, minimum height=1cm, 
+                        text centered, draw=black, fill=green!10]
+\tikzstyle{arrow} = [thick,->,>=stealth]
+
+% ============================================================================
+% CODE LISTINGS (for research methods and data analysis)
+% ============================================================================
+\usepackage{listings}       % Source code listings
+\usepackage{xcolor}         % Extended colors
+
+% Define colors for code (suitable for R, Python, SPSS)
+\definecolor{codebackground}{rgb}{0.97, 0.97, 0.97}
+\definecolor{codeforeground}{rgb}{0.1, 0.1, 0.1}
+\definecolor{keywordcolor}{rgb}{0.0, 0.0, 0.8}
+\definecolor{stringcolor}{rgb}{0.0, 0.5, 0.0}
+\definecolor{commentcolor}{rgb}{0.5, 0.5, 0.5}
+
+% Code listing style for psychology software (R, Python, SPSS)
+\lstdefinestyle{psychcodestyle}{
+    backgroundcolor=\color{codebackground},
+    basicstyle=\ttfamily\small\color{codeforeground},
+    commentstyle=\color{commentcolor}\textit,
+    keywordstyle=\color{keywordcolor}\bfseries,
+    stringstyle=\color{stringcolor},
+    numberstyle=\tiny\color{commentcolor},
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=10pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=4,
+    frame=single,
+    rulecolor=\color{commentcolor},
+    xleftmargin=15pt,
+    aboveskip=10pt,
+    belowskip=10pt
+}
+\lstset{style=psychcodestyle}
+
+% ============================================================================
+% HYPERLINKS AND CROSS-REFERENCES
+% ============================================================================
+\usepackage[hyphens]{url}                          % URL line breaking
+\usepackage[hidelinks]{hyperref}        
+\usepackage{cleveref}                             % Intelligent cross-refs
+
+% Hyperlink setup (APA prefers no colored links)
+\hypersetup{
+    colorlinks=false,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=black,
+    pdfborderstyle={/S/U/W 0}  % No borders
+}
+
+% URL breaking
+\def\UrlBreaks{\do\/\do-\do\_\do\.}
+
+% ============================================================================
+% LANGUAGE AND TEXT
+% ============================================================================
+\usepackage[english]{babel} % English language support
+\usepackage{parskip}        % Paragraph spacing without indentation (APA style)
+\usepackage{comment}        % Multi-line comments
+\usepackage{xspace}         % Intelligent spacing after macros
+\usepackage{csquotes}       % Context-sensitive quotations (required for biblatex)
+
+% ============================================================================
+% PAGE LAYOUT (APA 7th edition formatting)
+% ============================================================================
+\usepackage{fancyhdr}               % Custom headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}             % Page number on right (APA style)
+\fancyhead[L]{\textsc{\leftmark}}   % Running head on left
+\renewcommand{\headrulewidth}{0pt}  % No header line (APA style)
+
+% Line spacing (APA recommends double spacing for manuscripts)
+\usepackage{setspace}
+\doublespacing  % Can change to \onehalfspacing for drafts
+
+% ============================================================================
+% APA-STYLE SECTION FORMATTING
+% ============================================================================
+\usepackage{titlesec}
+
+% Level 1: Centered, Bold, Title Case
+\titleformat{\section}
+  {\normalfont\fontsize{12}{15}\bfseries\centering}{\thesection}{1em}{}
+  
+% Level 2: Left-aligned, Bold, Title Case
+\titleformat{\subsection}
+  {\normalfont\fontsize{12}{15}\bfseries}{\thesubsection}{1em}{}
+  
+% Level 3: Left-aligned, Bold Italic, Title Case
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{12}{15}\bfseries\itshape}{\thesubsubsection}{1em}{}
+
+% ============================================================================
+% CUSTOM STATISTICAL COMMANDS
+% ============================================================================
+
+% Statistical notation helpers
+\newcommand{\pval}{p}               % p-value
+\newcommand{\tstat}{t}              % t-statistic
+\newcommand{\Fstat}{F}              % F-statistic
+\newcommand{\rval}{r}               % correlation coefficient
+\newcommand{\Rsquared}{R^2}         % R-squared
+\newcommand{\chisq}{\chi^2}         % Chi-square
+\newcommand{\dof}{df}               % degrees of freedom
+
+% Example: \stat{t}{15}{3.45}{.001} produces: t(15) = 3.45, p < .001
+\newcommand{\stat}[4]{%
+  \ensuremath{#1(#2) = #3, \pval #4}%
+}
+
+% Confidence intervals: \CI{95}{2.3}{4.7}
+\newcommand{\CI}[3]{%
+  #1\% CI [#2, #3]%
+}
+
+% Mean with standard deviation: \MSD{25.3}{4.2}
+\newcommand{\MSD}[2]{%
+  \ensuremath{M = #1, SD = #2}%
+}
+
+% ============================================================================
+% THEOREM-LIKE ENVIRONMENTS (adapted for psychology)
+% ============================================================================
+\theoremstyle{plain}
+\newtheorem{hypothesis}{Hypothesis}
+\newtheorem{prediction}{Prediction}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{procedure}{Procedure}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newtheorem{note}{Note}
+
+% ============================================================================
+% BETTER ENUMERATIONS AND LISTS
+% ============================================================================
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=*}    % Better list indentation
+\setlist[enumerate]{leftmargin=*}
+
+% ============================================================================
+% ADDITIONAL APA FORMATTING HELPERS
+% ============================================================================
+
+% Abstract word count (APA guidelines: 150-250 words)
+\newcommand{\abstractwordcount}[1]{%
+  \par\vspace{0.5em}\noindent\textit{Word count: #1 words}%
+}
+
+% Keywords command
+\providecommand{\keywords}[1]{%
+  \par\vspace{1em}\noindent\textit{Keywords}: #1%
+}
+
+% Running head command
+\newcommand{\runninghead}[1]{%
+  \fancyhead[L]{\textsc{#1}}%
+}
+
+\endinput

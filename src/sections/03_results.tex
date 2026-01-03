@@ -1,0 +1,96 @@
+\section{Results}
+\label{sec:results}
+
+The Results section presents the findings of your study without interpretation. In APA style, this includes descriptive statistics, statistical test results, tables, and figures.
+
+\subsection{Descriptive Statistics}
+
+Begin with descriptive statistics to give readers an overview of your data. Table~\ref{tab:descriptives} shows the means and standard deviations for each condition.
+
+\begin{table}[h]
+\centering
+\caption{Descriptive Statistics for Dependent Variables by Condition}
+\label{tab:descriptives}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Measure} & \multicolumn{2}{c}{\textbf{Experimental}} & \multicolumn{2}{c}{\textbf{Control}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+ & \textit{M} & \textit{SD} & \textit{M} & \textit{SD} \\
+\midrule
+Pre-test Score  & 45.3 & 8.2 & 44.8 & 7.9 \\
+Post-test Score & 58.7 & 9.1 & 46.2 & 8.5 \\
+Change Score    & 13.4 & 5.6 & 1.4  & 4.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Inferential Statistics}
+
+Report the results of your statistical tests using APA format. The template provides custom commands to make this easier:
+
+\subsubsection{Main Effect of Condition}
+A repeated measures ANOVA revealed a significant interaction between condition and time, \stat{F}{1, 58}{24.67}{< .001}, $\eta_p^2 = .30$, indicating that the experimental group showed greater improvement than the control group.
+
+\subsubsection{Post-hoc Comparisons}
+Pairwise comparisons using Bonferroni corrections showed that:
+\begin{itemize}
+    \item The experimental group improved significantly from pre-test to post-test, \stat{t}{29}{8.23}{< .001}, \CI{95}{10.3}{16.5}.
+    \item The control group showed no significant change, \stat{t}{29}{1.45}{= .157}.
+    \item At post-test, the experimental group scored significantly higher than the control group, \stat{t}{58}{5.89}{< .001}.
+\end{itemize}
+
+\subsection{Correlation Analysis}
+
+Exploratory correlation analyses examined relationships between variables. There was a significant positive correlation between baseline anxiety and treatment response, $r(58) = .34$, $p = .009$, suggesting that participants with higher initial anxiety benefited more from the intervention.
+
+\subsection{Figures}
+
+Include figures to visualize your results. Figure~\ref{fig:results-plot} shows the interaction between condition and time.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.7\textwidth,
+    height=0.5\textwidth,
+    xlabel={Time Point},
+    ylabel={Mean Score},
+    xmin=0.5, xmax=2.5,
+    ymin=40, ymax=65,
+    xtick={1,2},
+    xticklabels={Pre-test, Post-test},
+    ytick={40,45,50,55,60,65},
+    legend pos=north west,
+    ymajorgrids=true,
+    grid style=dashed,
+]
+
+\addplot[
+    color=blue,
+    mark=square,
+    thick,
+    ]
+    coordinates {
+    (1,45.3)(2,58.7)
+    };
+    \addlegendentry{Experimental}
+
+\addplot[
+    color=red,
+    mark=triangle,
+    thick,
+    ]
+    coordinates {
+    (1,44.8)(2,46.2)
+    };
+    \addlegendentry{Control}
+
+\end{axis}
+\end{tikzpicture}
+\caption{Mean scores by condition and time point. Error bars represent standard errors. The experimental group showed significant improvement from pre-test to post-test, while the control group remained stable.}
+\label{fig:results-plot}
+\end{figure}
+
+\subsection{Additional Analyses}
+
+Report any additional or exploratory analyses here. Always indicate which analyses were planned \textit{a priori} and which were exploratory to maintain transparency.

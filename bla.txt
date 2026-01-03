@@ -1,5 +1,0 @@
-Raspberry pi 3 B+
-
-With pihole
-and a wireguard vpn server running
-static IP 10.0.0.200 via ehternet
