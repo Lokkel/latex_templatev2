@@ -33,6 +33,8 @@
                 "-interaction=nonstopmode",
                 "-file-line-error",
                 "-pdf",
+                "-bibtex",
+                "-pdflatex=pdflatex",
                 "-output-directory=../out", // Ensures output goes to '../out'
                 "%DOC%"
             ]
